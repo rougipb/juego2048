@@ -35,6 +35,8 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
 
+    //aqui comprovamos al registrar o iniciar la contraseña
+
     try {
       if (_isRegister) {
         await _usuarioDao.registrarUsuario(

@@ -7,6 +7,7 @@ typedef EstadisticasRow = Map<String, Object?>;
 class PartidaDao {
   final DatabaseHelper _dbHelper = DatabaseHelper.instance;
 
+// 1. TRANSACCIÓN ATÓMICA AL FINALIZAR PARTIDA
   Future<int> finalizarPartidaTransaccion(Partida partida) async {
     final db = await _dbHelper.database;
     return await db.transaction((txn) async {
@@ -19,6 +20,9 @@ class PartidaDao {
       return id;
     });
   }
+
+
+  // 2. OPERACIONES CRUD BÁSICAS (Insertar, Leer, Eliminar)
 
   Future<int> insertarPartida(Partida partida) async {
     final db = await _dbHelper.database;

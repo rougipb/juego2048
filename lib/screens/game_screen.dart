@@ -103,6 +103,8 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
     }
   }
 
+ // para juntar las fichas, por ejemplo. Ficha 2 + ficha 2 = 4
+
   List<int> _mergeLine(List<int> line) {
     final nonZero = line.where((v) => v != 0).toList();
     final merged = <int>[];
